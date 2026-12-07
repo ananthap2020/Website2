@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cyber: var(--cyber);
+  --color-neon: var(--neon);
+}
+
+/* Cyberjeet — deep black + cyber blue + electric purple + neon cyan */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.165 0.05 262);
+  /* #0a1535 luminous deep cobalt navy */
+  --foreground: oklch(0.98 0.01 240);
+  /* #F5F7FA soft white */
+  --card: oklch(0.2 0.05 262);
+  --card-foreground: oklch(0.98 0.01 240);
+  --popover: oklch(0.18 0.05 262);
+  --popover-foreground: oklch(0.98 0.01 240);
+  --primary: oklch(0.8 0.17 218);
+  /* #00D1FF cyber blue */
+  --primary-foreground: oklch(0.14 0.04 265);
+  --secondary: oklch(0.25 0.055 262);
+  --secondary-foreground: oklch(0.98 0.01 240);
+  --muted: oklch(0.23 0.045 262);
+  --muted-foreground: oklch(0.75 0.035 248);
+  --accent: oklch(0.65 0.22 295);
+  /* #7B61FF electric purple */
+  --accent-foreground: oklch(0.97 0.01 240);
+  --destructive: oklch(0.65 0.24 25);
+  --destructive-foreground: oklch(0.97 0.01 240);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.82 0.18 210);
+  /* #00F0FF neon cyan */
+  --cyber: oklch(0.78 0.17 220);
+  --neon: oklch(0.82 0.18 210);
+}
+
+.dark {
+  --background: oklch(0.165 0.05 262);
+  --foreground: oklch(0.98 0.01 240);
+  --card: oklch(0.2 0.05 262);
+  --card-foreground: oklch(0.98 0.01 240);
+  --popover: oklch(0.18 0.05 262);
+  --popover-foreground: oklch(0.98 0.01 240);
+  --primary: oklch(0.8 0.17 218);
+  --primary-foreground: oklch(0.14 0.04 265);
+  --secondary: oklch(0.25 0.055 262);
+  --secondary-foreground: oklch(0.98 0.01 240);
+  --muted: oklch(0.23 0.045 262);
+  --muted-foreground: oklch(0.75 0.035 248);
+  --accent: oklch(0.65 0.22 295);
+  --accent-foreground: oklch(0.97 0.01 240);
+  --destructive: oklch(0.65 0.24 25);
+  --destructive-foreground: oklch(0.97 0.01 240);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.82 0.18 210);
+  --cyber: oklch(0.78 0.17 220);
+  --neon: oklch(0.82 0.18 210);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: oklch(0.78 0.17 220 / 0.35);
+    color: var(--foreground);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(120deg, #00f0ff 0%, #00d1ff 35%, #7b61ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-cyber {
+    background-image: linear-gradient(135deg, #00d1ff 0%, #7b61ff 100%);
+  }
+
+  .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+  }
+
+  .glow-cyan {
+    box-shadow:
+      0 0 40px -10px rgba(0, 240, 255, 0.5),
+      0 0 80px -30px rgba(123, 97, 255, 0.4);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 30px rgba(0, 209, 255, 0.5);
+  }
+
+  /* animated grid background */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 209, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 209, 255, 0.09) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 72%);
+  }
+
+  .radial-fade {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0, 209, 255, 0.24), transparent 62%),
+      radial-gradient(ellipse 60% 50% at 80% 40%, rgba(123, 97, 255, 0.2), transparent 62%);
+  }
+
+  .border-gradient {
+    position: relative;
+    background-clip: padding-box;
+    border: 1px solid transparent;
+  }
+
+  .border-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 240, 255, 0.6),
+      rgba(123, 97, 255, 0.6),
+      rgba(0, 240, 255, 0.1)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+
+  .animate-marquee-reverse {
+    animation: marquee 20s linear infinite reverse;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.8;
+    }
+
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 4s linear infinite;
+  }
+
+  /* ─── Navbar water-wave blur ─────────────────────────────────────────────── */
+  /* Blur rises like a water ripple: slow start, gentle oscillation, settles */
+  @keyframes navBlurWaveIn {
+    0%   { backdrop-filter: blur(0px);   -webkit-backdrop-filter: blur(0px);   }
+    15%  { backdrop-filter: blur(3px);   -webkit-backdrop-filter: blur(3px);   }
+    35%  { backdrop-filter: blur(14px);  -webkit-backdrop-filter: blur(14px);  }
+    50%  { backdrop-filter: blur(9px);   -webkit-backdrop-filter: blur(9px);   }
+    65%  { backdrop-filter: blur(13px);  -webkit-backdrop-filter: blur(13px);  }
+    78%  { backdrop-filter: blur(10.5px);-webkit-backdrop-filter: blur(10.5px);}
+    90%  { backdrop-filter: blur(12px);  -webkit-backdrop-filter: blur(12px);  }
+    100% { backdrop-filter: blur(12px);  -webkit-backdrop-filter: blur(12px);  }
+  }
+
+  /* Blur drains away like a receding wave: slow and fluid */
+  @keyframes navBlurWaveOut {
+    0%   { backdrop-filter: blur(12px);  -webkit-backdrop-filter: blur(12px);  }
+    20%  { backdrop-filter: blur(14px);  -webkit-backdrop-filter: blur(14px);  }
+    55%  { backdrop-filter: blur(5px);   -webkit-backdrop-filter: blur(5px);   }
+    80%  { backdrop-filter: blur(2px);   -webkit-backdrop-filter: blur(2px);   }
+    100% { backdrop-filter: blur(0px);   -webkit-backdrop-filter: blur(0px);   }
+  }
+
+  .nav-blur-wave-in {
+    animation: navBlurWaveIn 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .nav-blur-wave-out {
+    animation: navBlurWaveOut 1.4s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

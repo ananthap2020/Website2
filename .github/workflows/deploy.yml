@@ -1,0 +1,82 @@
+name: CI/CD Pipeline - Build on Runner & Deploy via SSH
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    name: Build Image & Deploy to Target Server
+    runs-on: [self-hosted, nignx-ci-runner]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image on Runner
+        run: |
+          echo "Building Docker image locally on the CI runner..."
+          docker build \
+            --build-arg VITE_EMAILJS_SERVICE_ID="${{ secrets.VITE_EMAILJS_SERVICE_ID || 'service_vve7hfm' }}" \
+            --build-arg VITE_EMAILJS_TEMPLATE_ID="${{ secrets.VITE_EMAILJS_TEMPLATE_ID || 'template_k2q1ssn' }}" \
+            --build-arg VITE_EMAILJS_PUBLIC_KEY="${{ secrets.VITE_EMAILJS_PUBLIC_KEY || 'azApqt2hi6kvX9rQj' }}" \
+            -t cyberjeet-portfolio:latest .
+
+      - name: Setup SSH Authentication
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          TARGET_HOST: ${{ secrets.DEPLOY_HOST || '192.168.215.179' }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          if [ -n "$SSH_PRIVATE_KEY" ]; then
+            echo "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+            chmod 600 ~/.ssh/deploy_key
+          elif [ -f ~/.ssh/id_rsa ]; then
+            cp ~/.ssh/id_rsa ~/.ssh/deploy_key
+            chmod 600 ~/.ssh/deploy_key
+          else
+            echo "Error: No SSH key found in secrets or ~/.ssh/id_rsa"
+            exit 1
+          fi
+          ssh-keyscan -H "$TARGET_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Transfer Image & Deploy to 192.168.215.179
+        env:
+          TARGET_HOST: ${{ secrets.DEPLOY_HOST || '192.168.215.179' }}
+          TARGET_USER: ${{ secrets.DEPLOY_USER || 'dev' }}
+        run: |
+          echo "Streaming compressed Docker image to $TARGET_USER@$TARGET_HOST..."
+          docker save cyberjeet-portfolio:latest | gzip | ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no "$TARGET_USER@$TARGET_HOST" "gunzip | docker load"
+
+          echo "Restarting cyberjeet-portfolio container on target host (5173:80)..."
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no "$TARGET_USER@$TARGET_HOST" << 'EOF'
+            # Stop and remove existing container
+            docker stop cyberjeet-portfolio 2>/dev/null || true
+            docker rm cyberjeet-portfolio 2>/dev/null || true
+
+            # Launch updated container
+            docker run -d \
+              --name cyberjeet-portfolio \
+              --restart unless-stopped \
+              -p 5173:80 \
+              cyberjeet-portfolio:latest
+
+            # Clean up old/dangling images
+            docker image prune -f || true
+          EOF
+
+          echo "Deployment successful! The container is live on $TARGET_HOST:5173"
+
+      - name: Cleanup Runner Workspace & Local Images
+        if: always()
+        run: |
+          echo "Cleaning up temporary SSH keys and dangling Docker images..."
+          rm -f ~/.ssh/deploy_key
+          docker image prune -f || true
+
+          echo "Deleting repository source code from runner disk..."
+          rm -rf ${{ github.workspace }}/*
+          rm -rf ${{ github.workspace }}/.[!.]*

@@ -1,0 +1,14 @@
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_EMAILJS_SERVICE_ID: ${VITE_EMAILJS_SERVICE_ID:-service_vve7hfm}
+        VITE_EMAILJS_TEMPLATE_ID: ${VITE_EMAILJS_TEMPLATE_ID:-template_k2q1ssn}
+        VITE_EMAILJS_PUBLIC_KEY: ${VITE_EMAILJS_PUBLIC_KEY:-azApqt2hi6kvX9rQj}
+    image: cyberjeet-portfolio:latest
+    container_name: cyberjeet-portfolio
+    restart: unless-stopped
+    ports:
+      - "5173:80"
